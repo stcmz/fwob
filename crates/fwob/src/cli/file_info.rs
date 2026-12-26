@@ -102,7 +102,7 @@ fn read_file_info(
         .checked_mul(u64::from(schema.frame_len))
         .context("raw data byte count overflows u64")?;
     let physical_bytes = fs::metadata(&path)?.len();
-    let physical_ratio = (data_bytes != 0).then(|| physical_bytes as f64 / data_bytes as f64);
+    let physical_ratio = (data_bytes != 0).then_some(physical_bytes as f64 / data_bytes as f64);
     let absolute_path = fs::canonicalize(&path)?;
     let display_path = pathdiff::diff_paths(&absolute_path, current_dir).unwrap_or(absolute_path);
     Ok(FileInfo {

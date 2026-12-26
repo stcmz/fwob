@@ -66,6 +66,14 @@ impl<const N: usize> TryFrom<&str> for FixedString<N> {
     }
 }
 
+impl<const N: usize> core::str::FromStr for FixedString<N> {
+    type Err = FwobError;
+
+    fn from_str(value: &str) -> Result<Self> {
+        Self::new(value)
+    }
+}
+
 impl<const N: usize> AsRef<str> for FixedString<N> {
     fn as_ref(&self) -> &str {
         self.as_str()
